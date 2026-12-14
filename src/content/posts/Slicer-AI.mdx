@@ -2,8 +2,8 @@
 slug: "Slicer-AI"
 title: "Slicer AI"
 date: "June – Nov. 2024"
-summary: "Founded and developed an AI tennis coaching app that uses 3D human pose estimation, cosine similarity, and 3D neural networks to correct tennis swings from video."
-summaryHtml: "Founded and developed an AI tennis coaching app that uses 3D human pose estimation, cosine similarity, and 3D neural networks to correct tennis swings from video."
+summary: "I built a tennis app that turns a forehand or backhand video into three side-by-side comparisons and a practice drill."
+summaryHtml: "I built a tennis app that turns a forehand or backhand video into three side-by-side comparisons and a practice drill."
 tags: ["AI", "Computer Vision"]
 image: ""
 imageAlt: ""
@@ -18,10 +18,14 @@ toc: [{"id": "overview", "text": "Overview", "level": 2}, {"id": "details", "tex
 
 <h2 id="overview">Overview</h2>
 
-Founded and developed an AI tennis coaching app that uses 3D human pose estimation, cosine similarity, and 3D neural networks to correct tennis swings from video.
+When I coach, I can stop a player after a swing and point to the moment their technique changed. I built Slicer to give players that same kind of feedback when they practice alone.
+
+A player records a forehand or backhand. Slicer shows their takeback, contact point, and follow-through alongside a professional player’s. They can see where the two swings differ, pick a drill, and track their scores across sessions.
 
 <h2 id="details">Details</h2>
 
-Awards: 1st in the Congressional App Challenge (top 0.1%), 2nd at Penn State LionCage, 4th at Husky Dog Pound, and top 10 in the Diamond Challenge.
+I used Python and OpenCV to track body landmarks in the video. Comparing the swings frame by frame would penalize a player simply for swinging more slowly. Instead, I compared corresponding poses at the three checkpoints using cosine similarity.
 
-[Congressional App Challenge](https://www.congressionalappchallenge.us/24-pa06/)
+The mobile app sends the video to a Flask API and displays the comparison frames with written feedback. The score measures how closely a pose matches the reference. It can’t tell you how well the ball landed.
+
+[Slicer Tennis won the 2024 Congressional App Challenge in Pennsylvania’s 6th District.](https://www.congressionalappchallenge.us/24-pa06/)
